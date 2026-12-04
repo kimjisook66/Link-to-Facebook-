@@ -2,68 +2,224 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phishing Awareness Project</title>
+<title>Cybersecurity Awareness</title>
+
 <style>
 body {
-font-family: Arial;
+font-family: Arial, sans-serif;
 background: #eef2f7;
 text-align: center;
-padding: 20px;
+padding: 15px;
 }
+
 .box {
 background: white;
 padding: 25px;
-border-radius: 12px;
-max-width: 400px;
-margin: 30px auto;
+border-radius: 15px;
+max-width: 500px;
+margin: 20px auto;
 }
+
 button {
 background: #1877f2;
 color: white;
 padding: 12px 20px;
 border: none;
-border-radius: 6px;
-margin: 8px;
+border-radius: 7px;
+margin: 10px;
+}
+
+.question {
+text-align: left;
+margin: 20px 0;
+}
+
+label {
+display: block;
+margin: 12px;
+}
+
+#result {
+font-weight: bold;
+font-size: 20px;
 }
 </style>
 </head>
+
 <body>
 
 <div class="box">
-<h2>Cybersecurity Awareness</h2>
-<h3>Phishing Simulation</h3>
 
-<p>This is an educational demonstration.
-It is not an official Facebook login page.</p>
+<h1>Cybersecurity Awareness</h1>
 
-<button onclick="showLesson()">Start Demonstration</button>
+<h2>Phishing Awareness Project</h2>
 
-<div id="lesson"></div>
+<p>
+This is an educational cybersecurity
+demonstration.
+</p>
 
-<button onclick="showAdmin()">Admin Dashboard</button>
-<div id="admin"></div>
+<h2>What is Phishing?</h2>
+
+<p>
+Phishing is an online scam where criminals
+pretend to be trustworthy organisations
+to trick people into sharing information.
+</p>
+
+<hr>
+
+<h2>Cybersecurity Quiz</h2>
+
+<p>Answer these 10 questions.</p>
+
+<form id="quiz">
+
+<div id="questions"></div>
+
+<button type="submit">Submit Answers</button>
+
+</form>
+
+<div id="result"></div>
+
+<hr>
+
+<h2>Project Dashboard</h2>
+
+<p id="attempts">Quiz attempts: 0</p>
+
+<p id="average">Average score: 0%</p>
+
+<p>Status: Educational project active</p>
+
 </div>
 
 <script>
-let visits = Number(localStorage.visits || 0);
-visits++;
-localStorage.visits = visits;
 
-function showLesson() {
-document.getElementById("lesson").innerHTML =
-"<h3>How to identify phishing</h3>" +
-"<p>1. Check website addresses.</p>" +
-"<p>2. Never share passwords or login codes.</p>" +
-"<p>3. Avoid suspicious links.</p>" +
-"<p>4. Use official recovery websites.</p>";
+const questions = [
+["What is phishing?",
+["An online scam","A computer game","A search engine"],0],
+
+["What should you do with suspicious links?",
+["Click immediately","Avoid clicking","Share them"],1],
+
+["Should you share your password?",
+["Yes","No","Only with strangers"],1],
+
+["What is a strong password?",
+["12345","Your name","A long unique password"],2],
+
+["What does HTTPS indicate?",
+["An encrypted connection","A free website","A social account"],0],
+
+["What should you do with unexpected login messages?",
+["Check through official channels","Click every link","Share your code"],0],
+
+["What is two-factor authentication?",
+["An extra security verification","A game","A password hint"],0],
+
+["What should you do if an account is hacked?",
+["Ignore it","Use official recovery steps","Share your password"],1],
+
+["Can scammers pretend to be trusted companies?",
+["Yes","No","Never"],0],
+
+["How can you stay safe online?",
+["Share login codes","Use security protections","Click unknown links"],1]
+];
+
+const container =
+document.getElementById("questions");
+
+questions.forEach((q,i) => {
+
+let html = `<div class="question">
+<h3>${i+1}. ${q[0]}</h3>`;
+
+q[1].forEach((option,j) => {
+
+html += `
+<label>
+<input type="radio"
+name="q${i}"
+value="${j}">
+${option}
+</label>`;
+
+});
+
+html += "</div>";
+
+container.innerHTML += html;
+
+});
+
+document.getElementById("quiz")
+.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+let score = 0;
+
+for(let i=0;i<questions.length;i++){
+
+let answer =
+document.querySelector(
+`input[name="q${i}"]:checked`
+);
+
+if(!answer){
+alert("Please answer all questions.");
+return;
 }
 
-function showAdmin() {
-document.getElementById("admin").innerHTML =
-"<h3>Project Dashboard</h3>" +
-"<p>Visits on this browser: " + visits + "</p>" +
-"<p>Status: Educational demonstration active</p>";
+if(Number(answer.value) === questions[i][2]){
+score++;
 }
+
+}
+
+let attempts =
+Number(localStorage.getItem("attempts") || 0);
+
+let total =
+Number(localStorage.getItem("totalScore") || 0);
+
+attempts++;
+total += score;
+
+localStorage.setItem("attempts",attempts);
+localStorage.setItem("totalScore",total);
+
+document.getElementById("result").innerHTML =
+"You scored " + score + "/10";
+
+document.getElementById("attempts").innerHTML =
+"Quiz attempts: " + attempts;
+
+document.getElementById("average").innerHTML =
+"Average score: " +
+Math.round((total/(attempts*10))*100) + "%";
+
+});
+
+document.getElementById("attempts").innerHTML =
+"Quiz attempts: " +
+(localStorage.getItem("attempts") || 0);
+
+document.getElementById("average").innerHTML =
+"Average score: " +
+(
+localStorage.getItem("attempts")
+?
+Math.round(
+(Number(localStorage.getItem("totalScore")) /
+(Number(localStorage.getItem("attempts"))*10))*100
+)
+: 0
+) + "%";
+
 </script>
 
 </body>
