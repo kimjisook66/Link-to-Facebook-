@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Awareness Project</title>
+<style>
+body {
+font-family: Arial;
+background: #eef2f7;
+text-align: center;
+padding: 20px;
+}
+.box {
+background: white;
+padding: 25px;
+border-radius: 12px;
+max-width: 400px;
+margin: 30px auto;
+}
+button {
+background: #1877f2;
+color: white;
+padding: 12px 20px;
+border: none;
+border-radius: 6px;
+margin: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Cybersecurity Awareness</h2>
+<h3>Phishing Simulation</h3>
+
+<p>This is an educational demonstration.
+It is not an official Facebook login page.</p>
+
+<button onclick="showLesson()">Start Demonstration</button>
+
+<div id="lesson"></div>
+
+<button onclick="showAdmin()">Admin Dashboard</button>
+<div id="admin"></div>
+</div>
+
+<script>
+let visits = Number(localStorage.visits || 0);
+visits++;
+localStorage.visits = visits;
+
+function showLesson() {
+document.getElementById("lesson").innerHTML =
+"<h3>How to identify phishing</h3>" +
+"<p>1. Check website addresses.</p>" +
+"<p>2. Never share passwords or login codes.</p>" +
+"<p>3. Avoid suspicious links.</p>" +
+"<p>4. Use official recovery websites.</p>";
+}
+
+function showAdmin() {
+document.getElementById("admin").innerHTML =
+"<h3>Project Dashboard</h3>" +
+"<p>Visits on this browser: " + visits + "</p>" +
+"<p>Status: Educational demonstration active</p>";
+}
+</script>
+
+</body>
+</html>
